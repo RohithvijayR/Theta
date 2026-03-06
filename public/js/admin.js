@@ -130,26 +130,28 @@ function renderList() {
         if (inc.priorityCategory === "Medium") priorityColor = "var(--cyber-cyan)";
 
         const card = document.createElement("div");
-        card.className = `cyber-panel mb-2 p-2 priority-${inc.priorityCategory}`;
+        card.className = `incident-card priority-${inc.priorityCategory}`;
         card.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <span style="color: ${priorityColor}; font-weight: bold; font-size: 0.75rem;">[${inc.priorityCategory.toUpperCase()}] SCORE:${inc.priorityScore}</span>
-          <span class="status-badge">${inc.status.toUpperCase()}</span>
-        </div>
-        <div class="mb-2 text-small">
-          <span class="text-muted">LOC: </span><span>${inc.locationName}</span><br>
-          <span class="text-muted">TYPE: </span><span class="text-cyan">${inc.type}</span>
-        </div>
-        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-secondary">
-          <div class="text-xs">
-            <span class="text-muted">RESP: </span>
-            ${inc.recommendedResources.map(r => `<span class="me-1" style="color: #00e5ff;">${r}</span>`).join('')}
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div style="color: ${priorityColor}; font-weight: bold; font-size: 0.9rem;">
+            [${inc.priorityCategory.toUpperCase()}] <span class="text-muted ms-1">SCR:${inc.priorityScore}</span>
           </div>
-          <select class="form-select form-select-sm rounded-0 border-secondary bg-transparent text-light w-auto p-1 text-xs" style="font-family: 'Share Tech Mono', monospace;" onchange="updateStatus('${inc._id}', this.value)">
-            <option style="background: #000" value="Reported" ${inc.status === 'Reported' ? 'selected' : ''}>REPORTED</option>
-            <option style="background: #000" value="Investigating" ${inc.status === 'Investigating' ? 'selected' : ''}>INVESTIGATING</option>
-            <option style="background: #000" value="Team Dispatched" ${inc.status === 'Team Dispatched' ? 'selected' : ''}>DISPATCHED</option>
-            <option style="background: #000" value="Resolved" ${inc.status === 'Resolved' ? 'selected' : ''}>RESOLVED</option>
+          <span class="status-badge text-${inc.status === 'Resolved' ? 'muted' : 'cyan'}">${inc.status.toUpperCase()}</span>
+        </div>
+        <div class="mb-3 text-muted" style="line-height: 1.4;">
+          <span class="text-light">LOC:</span> ${inc.locationName}<br>
+          <span class="text-light">TYP:</span> <span class="text-cyan">${inc.type}</span>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center pt-2" style="border-top: 1px dashed var(--cyber-border);">
+          <div class="mb-2 mb-md-0" style="font-size: 0.75rem;">
+            <span class="text-light me-1">RSP:</span>
+            ${inc.recommendedResources.map(r => `<span class="me-2" style="color: #00f0ff; text-shadow: 0 0 5px rgba(0,240,255,0.5);">${r}</span>`).join('')}
+          </div>
+          <select class="form-select form-select-sm w-auto py-0 px-2 text-cyan" style="height: 24px; font-size: 0.75rem;" onchange="updateStatus('${inc._id}', this.value)">
+            <option style="background: var(--cyber-bg)" value="Reported" ${inc.status === 'Reported' ? 'selected' : ''}>REPORTED</option>
+            <option style="background: var(--cyber-bg)" value="Investigating" ${inc.status === 'Investigating' ? 'selected' : ''}>INVESTIGATING</option>
+            <option style="background: var(--cyber-bg)" value="Team Dispatched" ${inc.status === 'Team Dispatched' ? 'selected' : ''}>DISPATCHED</option>
+            <option style="background: var(--cyber-bg)" value="Resolved" ${inc.status === 'Resolved' ? 'selected' : ''}>RESOLVED</option>
           </select>
         </div>
     `;

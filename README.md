@@ -1,51 +1,75 @@
-# Theta - Smart Response & Resource Coordination System
+# THETA // NEXUS COMMAND (Smart City Incident & Threat Platform)
 
-**Theta** (formerly UrbanShield) is a decision-support platform designed to assist city administrators in prioritizing incidents and coordinating response resources for urban issues.
+A full-stack Node.js decision-support platform built for city administrators to track, prioritize, and allocate resources to physical urban incidents, while simultaneously defending against and logging active cyber-threats on the infrastructure.
 
-## Features
-- **Public Reporting Portal**: Citizens can report incidents with location, severity, and description.
-- **Priority Scoring Engine**: Automatically calculates priority using `(Severity × 5) + (People Affected × 3) + (Location Importance × 2)`.
-- **Resource Recommendation Engine**: Suggests appropriate responder teams.
-- **Admin Dashboard**: Live Command Center interface built with dark-mode, glassmorphism aesthetics.
-- **Real-Time Updates**: Leverages Socket.io to push new incidents and status updates instantly to the dashboard.
-- **Live Maps & Charts**: Uses Leaflet.js for geographic tactical maps and Chart.js for analytics.
-- **Public Tracking System**: Reporters receive a unique THETA tracking ID to monitor incident status.
+---
 
-## Technology Stack
-- **Frontend**: HTML5, Vanilla JavaScript, CSS variables (Glassmorphism), Bootstrap 5, Leaflet.js, Chart.js.
-- **Backend**: Node.js, Express.js, Socket.io (WebSockets).
-- **Database**: MongoDB (Mongoose ODM).
+## 🚀 Core Capabilities
+* **Physical Incident Tracking**: A public web portal for citizens to report emergencies (Accidents, Fires, Outages, etc.) generating unique tracking UUIDs.
+* **Algorithmic Priority Engine**: Auto-calculates Incident "Priority Scores" based on severity, people affected, and location importance to rank response needs.
+* **TAN-X Security Gateway**: Custom middleware that intercepts the incoming API feed to block malicious payloads (SQL injections, XSS, payload floods) and re-routes threat data.
+* **Nexus Command Dashboard**: A dark-mode, glassmorphic, real-time Socket.io admin control center featuring dynamic Leaflet.js map telemetry, and Chart.js analytics.
+* **Simulation Suites**: Pre-packaged automation scripts for instantly generating fake physical incidents or launching synthetic cyber-attacks to test systems.
 
-## Architecture Overview
-Theta follows an event-driven MVC pattern:
-1. Client submits report -> `POST /api/incidents`.
-2. Controller calculates Priority Score and Category, generates a Tracking ID, and saves to MongoDB.
-3. Express server emits `new-incident` Socket event.
-4. Admin Dashboard clients receive the event, dynamically updating charts, lists, and the map without refreshing.
+---
 
-## Database Schema (`Incident`)
-- `trackingId` (String)
-- `type` (String: Accident, Fire, Leak, Outage, etc.)
-- `locationName`, `lat`, `lng`
-- `severity` (1-5)
-- `peopleAffected` (Number)
-- `priorityScore` (Computed)
-- `status` (Enum: Reported, Investigating, Dispatched, Resolved)
+## 🛠 Tech Stack
+* **Backend**: Node.js, Express.js, Socket.io (Real-time Events).
+* **Database**: MongoDB / Mongoose (Data persistence layer).
+* **Frontend**: HTML5, custom CSS variables/flex-grids, Vanilla DOM JS.
+* **Libraries**: Bootstrap 5, Leaflet.js (Mapping), Chart.js (Analytics).
 
-## API Endpoints
-- `POST /api/incidents` : Create a new incident.
-- `GET /api/incidents` : Fetch all recent incidents (ordered by time).
-- `PUT /api/incidents/:id/status` : Update the status of an incident.
-- `GET /api/incidents/track/:trackingId` : Fetch an incident by public tracking ID.
+---
 
-## Setup & Deployment Instructions
-1. Ensure you have **Node.js** and **MongoDB** installed and running on your system.
-2. Clone or download this directory.
-3. Open a terminal in the project directory (`c:\Users\rohit\Desktop\VIT\REPO\Theta`)
-4. Run `npm install` to install Express, Mongoose, Cors, and Socket.io.
-5. Make sure your local MongoDB instance is active on port 27017, or update the `.env` file with your `MONGO_URI`.
-6. Run `node server.js` to start the backend.
-7. Open a browser:
-   - Public Portal: `http://localhost:5000/index.html`
-   - Tracker: `http://localhost:5000/track.html`
-   - Admin Dashboard: `http://localhost:5000/admin.html`
+## ⚙️ Installation & Setup
+
+1. **Prerequisites**: Ensure you have Node.js and MongoDB installed locally.
+2. **Clone & Install**:
+   ```bash
+   npm install
+   ```
+3. **Environment**:
+   Create a `.env` file in the root if you wish to override defaults:
+   ```env
+   PORT=5000
+   MONGO_URI=mongodb://localhost:27017/theta
+   ```
+
+---
+
+## 🖥 How to Run The System
+
+The platform has three main runtime components for live demonstration:
+
+### 1. Launch the Main Server (The Core System)
+Starts the backend, connects to MongoDB, and serves the UI.
+*(Note: Starting the server intentionally purges the old database to provide a clean slate for demos).*
+```bash
+node server.js
+```
+* **Public Form**: `http://localhost:5000/`
+* **Admin Dashboard**: `http://localhost:5000/admin.html`
+
+### 2. Launch Physical Incident Telemetry (The Simulation)
+Open a *new* terminal window. This script auto-generates randomized city emergencies (Fires, Car Crashes) in NYC.
+```bash
+node simulate.js
+```
+*Watch the Admin Dashboard map populate and the charts rise in real-time.*
+
+### 3. Launch the TAN-X Cyber Attack (The Threat Test)
+Open a *third* terminal window. This script attempts to forcibly inject SQL code and malicious `<script>` payloads into the database.
+```bash
+node simulate_attack.js
+```
+*You will see the terminal block the attacks natively (`403 Forbidden`). On the Admin Dashboard, the Top Bar will immediately turn red, trigger a radar alarm, and advance the "BLOCKED CYBER THREATS" counter.*
+
+---
+
+## 📡 API Reference
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/incidents` | Fetch an array of all active & past incidents |
+| `POST`| `/api/incidents` | Submit a new incident (Protected by Security Middleware) |
+| `PUT` | `/api/incidents/:id/status` | Update resolution status (Reported, Resolving) |
+| `GET` | `/api/incidents/track/:trackingId` | Fetch payload for a specific citizen tracking UUID |
