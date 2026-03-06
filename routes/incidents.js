@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const Incident = require("../models/Incident");
+const securityMiddleware = require("../middleware/security");
 
 // 1. Helper function for Priority Score
 const calculatePriority = (severity, peopleAffected, locationImportance) => {
@@ -27,8 +28,8 @@ const getRecommendedResources = (type) => {
     }
 };
 
-// [POST] Create new Incident
-router.post("/", async (req, res) => {
+// [POST] Create new Incident (Protected by Security Engine)
+router.post("/", securityMiddleware, async (req, res) => {
     try {
         const {
             type,

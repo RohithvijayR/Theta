@@ -22,6 +22,24 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("connectionStatus").textContent = "⚠ LINK OFFLINE";
     });
 
+    socket.on("new-threat", (threat) => {
+        // Handle blocked payloads from security engine
+        let currentBlocked = parseInt(document.getElementById("blockedThreats").textContent);
+        document.getElementById("blockedThreats").textContent = currentBlocked + 1;
+
+        // Temporarily flash system status red
+        const sysStatus = document.getElementById("sysStatusText");
+        sysStatus.className = "text-red mb-0 pulse";
+        sysStatus.textContent = "⚠ ATTACK BLOCKED";
+
+        playAlertSound("Critical");
+
+        setTimeout(() => {
+            sysStatus.className = "text-cyan mb-0";
+            sysStatus.textContent = "⬡ SECURE";
+        }, 3000);
+    });
+
     socket.on("new-incident", (incident) => {
         incidents.push(incident); // Add to list
         playAlertSound(incident.priorityCategory); // Play alert
@@ -83,10 +101,7 @@ function updateUI() {
 
 function updateStats() {
     const active = incidents.filter(i => i.status !== "Resolved");
-    const critical = active.filter(i => i.priorityCategory === "Critical");
-
     document.getElementById("totalIncidents").textContent = active.length;
-    document.getElementById("criticalIncidents").textContent = critical.length;
 }
 
 function renderList() {

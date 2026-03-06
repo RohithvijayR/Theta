@@ -28,32 +28,40 @@
     <div class="container-fluid">
         <!-- Top Stats Row -->
         <div class="row g-3 mb-4">
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <div class="cyber-panel p-3 d-flex flex-column justify-content-center" style="min-height: 100px;">
                     <div class="text-muted text-small mb-2 fw-bold">SYSTEM STATUS</div>
                     <h3 class="text-cyan mb-0" id="sysStatusText" style="text-shadow: 0 0 8px var(--cyber-cyan);">⬡
                         SECURE</h3>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <div class="cyber-panel cyber-panel-red p-3 d-flex flex-column justify-content-center"
                     style="min-height: 100px;">
-                    <div class="text-red text-small mb-2 fw-bold">ACTIVE THREATS</div>
+                    <div class="text-red text-small mb-2 fw-bold">BLOCKED THREATS (TAN-X)</div>
                     <h2 class="text-red mb-0" style="text-shadow: 0 0 8px var(--cyber-red);">⚠ <span
-                            id="criticalIncidents">0</span></h2>
+                            id="blockedThreats">0</span></h2>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <div class="cyber-panel p-3 d-flex flex-column justify-content-center" style="min-height: 100px;">
                     <div class="text-muted text-small mb-2 fw-bold">TOTAL INCIDENTS</div>
                     <h2 class="text-cyan mb-0" style="text-shadow: 0 0 8px var(--cyber-cyan);">⬢ <span
                             id="totalIncidents">0</span></h2>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="cyber-panel p-2 d-flex align-items-center justify-content-center"
-                    style="min-height: 100px;">
-                    <canvas id="categoryChart" style="max-height: 80px; width: 100%;"></canvas>
+        </div>
+
+        <!-- Detailed Analytics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-12">
+                <div class="cyber-panel p-3">
+                    <div class="cyber-header">
+                        <span class="text-cyan text-uppercase">⬡ Threat Analytics / Incident Severity Trend</span>
+                    </div>
+                    <div style="height: 150px; width: 100%;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
                 </div>
             </div>
         </div>
