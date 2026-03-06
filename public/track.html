@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theta - Track Incident</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-dark bg-black shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <span class="text-primary">///</span> THETA
+            </a>
+            <div>
+                <a href="/" class="btn btn-outline-light btn-sm">Report Incident</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card bg-secondary glass-panel fade-in mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="mb-4 fw-bold">Track Your Incident</h3>
+                        <form id="trackForm" class="d-flex">
+                            <input type="text"
+                                class="form-control bg-dark text-light border-secondary me-2 font-monospace"
+                                id="trackingId" placeholder="Enter Tracking ID (e.g. THETA-XYZ...)" required>
+                            <button type="submit" class="btn btn-primary fw-bold px-4">TRACK</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="resultCard" class="card bg-secondary glass-panel fade-in d-none">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold mb-0 text-primary">Incident Status</h5>
+                            <span id="resStatus" class="badge bg-secondary fs-6 p-2 status-badge">Loading...</span>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted small fw-bold">TYPE</div>
+                            <div class="col-8" id="resType"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted small fw-bold">LOCATION</div>
+                            <div class="col-8" id="resLocation"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted small fw-bold">SEVERITY</div>
+                            <div class="col-8" id="resSeverity"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted small fw-bold">TIMESTAMP</div>
+                            <div class="col-8" id="resTime"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="errorCard" class="alert alert-danger fade-in d-none mt-3 border-danger bg-dark text-danger">
+                    <strong>Error:</strong> Incident not found or invalid Tracking ID.
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/track.js"></script>
+</body>
+
+</html>
