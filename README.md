@@ -1,4 +1,4 @@
-# THETA // NEXUS COMMAND (Smart City Incident & Threat Platform)
+# THETA (Smart City Incident & Threat Platform)
 
 A full-stack Node.js decision-support platform built for city administrators to track, prioritize, and allocate resources to physical urban incidents, while simultaneously defending against and logging active cyber-threats on the infrastructure.
 
