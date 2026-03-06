@@ -138,13 +138,13 @@ function renderList() {
           </div>
           <span class="status-badge text-${inc.status === 'Resolved' ? 'muted' : 'cyan'}">${inc.status.toUpperCase()}</span>
         </div>
-        <div class="mb-3 text-muted" style="line-height: 1.4;">
-          <span class="text-light">LOC:</span> ${inc.locationName}<br>
-          <span class="text-light">TYP:</span> <span class="text-cyan">${inc.type}</span>
+        <div class="mb-3" style="line-height: 1.4;">
+          <span class="text-muted" style="font-size: 0.8rem;">LOC:</span> <span class="text-light">${inc.locationName}</span><br>
+          <span class="text-muted" style="font-size: 0.8rem;">TYP:</span> <span class="text-cyan">${inc.type}</span>
         </div>
         <div class="d-flex flex-wrap justify-content-between align-items-center pt-2" style="border-top: 1px dashed var(--cyber-border);">
           <div class="mb-2 mb-md-0" style="font-size: 0.75rem;">
-            <span class="text-light me-1">RSP:</span>
+            <span class="text-muted me-1">RSP:</span>
             ${inc.recommendedResources.map(r => `<span class="me-2" style="color: #00f0ff; text-shadow: 0 0 5px rgba(0,240,255,0.5);">${r}</span>`).join('')}
           </div>
           <select class="form-select form-select-sm w-auto py-0 px-2 text-cyan" style="height: 24px; font-size: 0.75rem;" onchange="updateStatus('${inc._id}', this.value)">
