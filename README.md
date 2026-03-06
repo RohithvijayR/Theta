@@ -53,7 +53,7 @@ node server.js
 ### 2. Launch Physical Incident Telemetry (The Simulation)
 Open a *new* terminal window. This script auto-generates randomized city emergencies (Fires, Car Crashes) in NYC.
 ```bash
-node simulate.js
+node incident_sim.js
 ```
 *Watch the Admin Dashboard map populate and the charts rise in real-time.*
 

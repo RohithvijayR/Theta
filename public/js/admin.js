@@ -134,12 +134,12 @@ function renderList() {
         card.innerHTML = `
         <div class="d-flex justify-content-between align-items-start mb-2">
           <div style="color: ${priorityColor}; font-weight: bold; font-size: 0.9rem;">
-            [${inc.priorityCategory.toUpperCase()}] <span class="text-muted ms-1">SCR:${inc.priorityScore}</span>
+            [${inc.priorityCategory.toUpperCase()}] <span style="color: #ffffff; margin-left: 8px;">SCR:${inc.priorityScore}</span>
           </div>
           <span class="status-badge text-${inc.status === 'Resolved' ? 'muted' : 'cyan'}">${inc.status.toUpperCase()}</span>
         </div>
         <div class="mb-3" style="line-height: 1.4;">
-          <span class="text-muted" style="font-size: 0.8rem;">LOC:</span> <span class="text-light">${inc.locationName}</span><br>
+          <span class="text-muted" style="font-size: 0.8rem;">LOC:</span> <span style="color: #ffffff; font-weight: bold;">${inc.locationName}</span><br>
           <span class="text-muted" style="font-size: 0.8rem;">TYP:</span> <span class="text-cyan">${inc.type}</span>
         </div>
         <div class="d-flex flex-wrap justify-content-between align-items-center pt-2" style="border-top: 1px dashed var(--cyber-border);">
