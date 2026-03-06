@@ -155,7 +155,7 @@ body::after {
   width: 100%;
   background: #000;
   border-radius: 0;
-  filter: contrast(130%) brightness(80%) sepia(100%) hue-rotate(180deg) saturate(300%);
+  filter: contrast(120%) brightness(110%);
 }
 
 .leaflet-container {
