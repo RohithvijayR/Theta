@@ -79,13 +79,18 @@ function sendIncident() {
 console.log("---------------------------------------");
 console.log("🚀 Theta City Incident Simulator 🚀");
 console.log("---------------------------------------");
-console.log("Injecting dynamic live data to dashboard...");
-console.log("Press Ctrl+C to stop.\n");
+console.log("Injecting a burst of 5 dynamic live incidents to dashboard...");
 
-// Trigger an immediate initial burst of a few incidents
-for (let i = 0; i < 3; i++) {
-    setTimeout(sendIncident, i * 500);
-}
+let count = 0;
+const maxIncidents = 5;
 
-// Then steadily trickle in one every 4 seconds
-setInterval(sendIncident, 4000);
+const intervalId = setInterval(() => {
+    if (count >= maxIncidents) {
+        console.log("✅ Simulation complete! Data injected successfully.");
+        clearInterval(intervalId);
+        process.exit(0);
+        return;
+    }
+    sendIncident();
+    count++;
+}, 2000);

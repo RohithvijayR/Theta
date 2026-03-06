@@ -45,9 +45,18 @@ function sendAttack() {
 console.log("---------------------------------------");
 console.log("☠️ THETA ATTACK SIMULATOR (TAN-X) ☠️");
 console.log("---------------------------------------");
-console.log("Firing malicious payloads at API endpoints...");
-console.log("Press Ctrl+C to stop.\n");
+console.log("Firing 5 malicious payloads at API endpoints...");
 
-// Fire an attack every 5 seconds
-setInterval(sendAttack, 5000);
-sendAttack(); // Fire first immediately
+let attackCount = 0;
+const maxAttacks = 5;
+
+const attackIntervalId = setInterval(() => {
+    if (attackCount >= maxAttacks) {
+        console.log("✅ Attack simulation complete! Firewall tested.");
+        clearInterval(attackIntervalId);
+        process.exit(0);
+        return;
+    }
+    sendAttack();
+    attackCount++;
+}, 1000);
