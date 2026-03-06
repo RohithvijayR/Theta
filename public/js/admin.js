@@ -118,19 +118,19 @@ function renderList() {
         card.className = `cyber-panel mb-2 p-2 priority-${inc.priorityCategory}`;
         card.innerHTML = `
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <span style="color: ${priorityColor}; font-weight: bold; font-size: 0.8rem;">[${inc.priorityCategory.toUpperCase()}] SCORE:${inc.priorityScore}</span>
+          <span style="color: ${priorityColor}; font-weight: bold; font-size: 0.75rem;">[${inc.priorityCategory.toUpperCase()}] SCORE:${inc.priorityScore}</span>
           <span class="status-badge">${inc.status.toUpperCase()}</span>
         </div>
-        <div class="mb-2" style="font-size: 0.85rem;">
+        <div class="mb-2 text-small">
           <span class="text-muted">LOC: </span><span>${inc.locationName}</span><br>
           <span class="text-muted">TYPE: </span><span class="text-cyan">${inc.type}</span>
         </div>
         <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-secondary">
-          <div class="small">
+          <div class="text-xs">
             <span class="text-muted">RESP: </span>
             ${inc.recommendedResources.map(r => `<span class="me-1" style="color: #00e5ff;">${r}</span>`).join('')}
           </div>
-          <select class="form-select form-select-sm rounded-0 border-secondary bg-transparent text-light w-auto p-1" style="font-size: 0.7rem; font-family: 'Share Tech Mono', monospace;" onchange="updateStatus('${inc._id}', this.value)">
+          <select class="form-select form-select-sm rounded-0 border-secondary bg-transparent text-light w-auto p-1 text-xs" style="font-family: 'Share Tech Mono', monospace;" onchange="updateStatus('${inc._id}', this.value)">
             <option style="background: #000" value="Reported" ${inc.status === 'Reported' ? 'selected' : ''}>REPORTED</option>
             <option style="background: #000" value="Investigating" ${inc.status === 'Investigating' ? 'selected' : ''}>INVESTIGATING</option>
             <option style="background: #000" value="Team Dispatched" ${inc.status === 'Team Dispatched' ? 'selected' : ''}>DISPATCHED</option>

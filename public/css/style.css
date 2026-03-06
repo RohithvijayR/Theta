@@ -67,7 +67,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.text-small {
+  font-size: 0.75rem;
+}
+
+.text-xs {
+  font-size: 0.65rem;
 }
 
 h1,

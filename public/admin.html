@@ -29,26 +29,31 @@
         <!-- Top Stats Row -->
         <div class="row g-3 mb-4">
             <div class="col-md-3">
-                <div class="cyber-panel p-3 h-100">
-                    <div class="text-muted small mb-2">SYSTEM STATUS</div>
-                    <h4 class="text-cyan mb-0" id="sysStatusText">⬡ SECURE</h4>
+                <div class="cyber-panel p-3 d-flex flex-column justify-content-center" style="min-height: 100px;">
+                    <div class="text-muted text-small mb-2 fw-bold">SYSTEM STATUS</div>
+                    <h3 class="text-cyan mb-0" id="sysStatusText" style="text-shadow: 0 0 8px var(--cyber-cyan);">⬡
+                        SECURE</h3>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="cyber-panel cyber-panel-red p-3 h-100">
-                    <div class="text-red small mb-2">ACTIVE THREATS / CRITICAL</div>
-                    <h3 class="text-red mb-0">⚠ <span id="criticalIncidents">0</span></h3>
+                <div class="cyber-panel cyber-panel-red p-3 d-flex flex-column justify-content-center"
+                    style="min-height: 100px;">
+                    <div class="text-red text-small mb-2 fw-bold">ACTIVE THREATS</div>
+                    <h2 class="text-red mb-0" style="text-shadow: 0 0 8px var(--cyber-red);">⚠ <span
+                            id="criticalIncidents">0</span></h2>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="cyber-panel p-3 h-100">
-                    <div class="text-muted small mb-2">TOTAL INCIDENTS LOGGED</div>
-                    <h3 class="text-cyan mb-0">⬢ <span id="totalIncidents">0</span></h3>
+                <div class="cyber-panel p-3 d-flex flex-column justify-content-center" style="min-height: 100px;">
+                    <div class="text-muted text-small mb-2 fw-bold">TOTAL INCIDENTS</div>
+                    <h2 class="text-cyan mb-0" style="text-shadow: 0 0 8px var(--cyber-cyan);">⬢ <span
+                            id="totalIncidents">0</span></h2>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="cyber-panel p-2 h-100 d-flex align-items-center justify-content-center">
-                    <canvas id="categoryChart" style="max-height: 60px; width: 100%;"></canvas>
+                <div class="cyber-panel p-2 d-flex align-items-center justify-content-center"
+                    style="min-height: 100px;">
+                    <canvas id="categoryChart" style="max-height: 80px; width: 100%;"></canvas>
                 </div>
             </div>
         </div>
